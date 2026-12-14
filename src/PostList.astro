@@ -1,0 +1,11 @@
+---
+import { posts } from './posts';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const entries = exclude ? posts.filter(p => p.route !== exclude).slice(0, 3) : posts;
+---
+<ul class="posts">
+  {entries.map(post => (
+    <li><span><time datetime={post.date}>{post.label}</time></span> &raquo; <a href={post.url}>{post.title}</a></li>
+  ))}
+</ul>

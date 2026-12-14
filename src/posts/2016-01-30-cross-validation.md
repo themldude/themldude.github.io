@@ -1,12 +1,6 @@
 ---
-layout: post
 title: Cross Validation
 ---
-
-{{ page.title }}
-================
-
-<p class="meta">30 Jan 2016</p>
 
 How should you use cross validation to analyze a dataset?
 

@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import PostList from '../PostList.astro';
+import { posts } from '../posts';
+
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { route: post.route }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = post.file;
+---
+<Site title={post.title}>
+  <article id="post">
+    <h1>{post.title}</h1>
+    <p class="meta"><time datetime={post.date}>{post.label}</time></p>
+    <Content />
+  </article>
+  <section id="related">
+    <h2>Related Posts</h2>
+    <PostList exclude={post.route} />
+  </section>
+</Site>
